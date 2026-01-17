@@ -12,9 +12,9 @@ from rich.layout import Layout
 from rich.text import Text
 import time
 
-console = Console()
+console = Console() # Initialize Rich console for pretty printing
 
-
+# display_step:  details of how to print in the console
 def display_step(step_name: str, content: str, border_color: str):
     """Display a workflow step."""
     console.print(Panel(
@@ -25,7 +25,7 @@ def display_step(step_name: str, content: str, border_color: str):
     ))
     console.print()
 
-
+# About which agent is doing what at each step
 def stream_callback(event):
     """Callback for streaming workflow events."""
     for node_name, state in event.items():
@@ -183,4 +183,3 @@ def example_single_case():
 
 if __name__ == "__main__":
     example_single_case()
-
